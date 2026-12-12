@@ -28,6 +28,7 @@ jobs:
         GIT_REPO:
           - minionFame/_time_anniversary
           - fun-fame/_time_anniversary
+          - laciferin2024/_time_anniversary
 
     env:
       GIT_PASS: ${{ secrets.GIT_PASS }}
