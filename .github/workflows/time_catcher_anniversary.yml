@@ -29,6 +29,7 @@ jobs:
           - minionFame/_time_anniversary
           - fun-fame/_time_anniversary
           - laciferin2024/_time_anniversary
+          - minionFame/_my_past_work
 
     env:
       GIT_PASS: ${{ secrets.GIT_PASS }}
@@ -39,7 +40,6 @@ jobs:
       GIT_REPO: ${{ matrix.GIT_REPO }}
       NO_OF_COMMITS: 50
       SLEEP_TIME: 5
-      GIT_COMMIT_ARGS: '--date="6084 days ago"'
 
     steps:
       - uses: actions/checkout@v3
@@ -55,4 +55,6 @@ jobs:
 
       - name: Run time catcher for ${{ env.GIT_REPO }}
         run: |
+          RAND_DATE=$(python -c "import random; from datetime import date, timedelta; start = date(2010, 4, 16); end = date(2023, 12, 31); print((start + timedelta(days=random.randint(0, (end - start).days))).isoformat())")
+          export GIT_COMMIT_ARGS="--date=${RAND_DATE}T12:00:00"
           python main.py
